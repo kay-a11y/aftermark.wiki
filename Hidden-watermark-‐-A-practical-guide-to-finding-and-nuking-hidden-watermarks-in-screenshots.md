@@ -22,11 +22,15 @@
 
 Screenshots were embedded with **plaintext watermarks**, easily visible as soon as you applied a simple filter:
 
-![20221219_cmp](../assets/img/aftermark/20221219_cmp.png)
+<p align="center">
+  <img src="https://github.com/kay-a11y/aftermark/blob/main/assets/img/aftermark/20221219_cmp.png" alt="20221219_cmp" height="500"/>
+</p>
 
 Zoom in:
 
-![20221219_cmp](../assets/img/aftermark/20221219_cmp_crop.png)
+<p align="center">
+  <img src="https://github.com/kay-a11y/aftermark/blob/main/assets/img/aftermark/20221219_cmp_crop.png" alt="20221219_cmp" height="500"/>
+</p>
 
 fully readable metadata looks like:
 > uid: 34652544&emsp;&emsp;tid: 255645623&emsp;&emsp;time: 2022-12-19T16:48:29+08:00
@@ -35,7 +39,9 @@ fully readable metadata looks like:
 
 This is exactly what was discussed in [this 2022 Zhihu post](https://www.zhihu.com/question/517690908){:target="_blank"}:
 
-![zhihu_post](../assets/img/aftermark/zhihu_post.png)
+<p align="center">
+  <img src="https://github.com/kay-a11y/aftermark/blob/main/assets/img/aftermark/zhihu_post.png" alt="zhihu_post" height="500"/>
+</p>
 
 * **Format:**
     > uid: [UID]&emsp;&emsp;tid: [TID]&emsp;&emsp;time: [TIMESTAMP]`
@@ -48,7 +54,9 @@ Now, the watermarking has become **encrypted and more stealthy**. And we're goin
 
 Here's the demo sample we're working with:
 
-![demo](../assets/img/aftermark/demo.jpg)
+<p align="center">
+  <img src="https://github.com/kay-a11y/aftermark/blob/main/assets/img/aftermark/demo.jpg" alt="demo"/>
+</p>
 
 To reveal:
 
@@ -58,11 +66,15 @@ convert demo.png -channel RGB -negate demo_inverted.png
 
 This image reveals a subtle pattern in the background,
 
-![demo_inverted](../assets/img/aftermark/demo_inverted.jpg)
+<p align="center">
+  <img src="https://github.com/kay-a11y/aftermark/blob/main/assets/img/aftermark/demo_inverted.jpg" alt="demo_inverted"/>
+</p>
 
 but it's only visible if you zoom in:
 
-![demo_inverted](../assets/img/aftermark/demo_inverted_zoom.png)
+<p align="center">
+  <img src="https://github.com/kay-a11y/aftermark/blob/main/assets/img/aftermark/demo_inverted_zoom.png" alt="demo_inverted" height="500"/>
+</p>
 
 ```bash
 convert demo.jpg -equalize demo_eq.jpg
@@ -70,7 +82,9 @@ convert demo.jpg -equalize demo_eq.jpg
 
 That should give you the clearest view of the snow pattern:
 
-![demo_eq](../assets/img/aftermark/demo_eq.jpg)
+<p align="center">
+  <img src="https://github.com/kay-a11y/aftermark/blob/main/assets/img/aftermark/demo_eq.jpg" alt="demo_eq"/>
+</p>
 
 ### How do they track
 
@@ -402,7 +416,9 @@ Now we can make the area where the watermark lives **visibly marked** (e.g., fil
 
     The output "hidden_demo_colored.png" would be like this:
 
-    ![hidden_demo_colored_cropped](../assets/img/aftermark/hidden_demo_colored_cropped.png)
+    <p align="center">
+  <img src="https://github.com/kay-a11y/aftermark/blob/main/assets/img/aftermark/hidden_demo_colored_cropped.png" alt="hidden_demo_colored_cropped" height="500"/>
+</p>
 
     Note the top 32 px are colored.
 
@@ -411,13 +427,17 @@ Now we can make the area where the watermark lives **visibly marked** (e.g., fil
     ```bash
     convert hidden_demo.png -auto-level -contrast-stretch 1%x1% hidden_demo_stretch.png
     ```
-    ![hidden_demo_stretch_cropped](../assets/img/aftermark/hidden_demo_stretch_cropped.png)
+    <p align="center">
+  <img src="https://github.com/kay-a11y/aftermark/blob/main/assets/img/aftermark/hidden_demo_stretch_cropped.png" alt="hidden_demo_stretch_cropped" height="500"/>
+</p>
 
     ```bash
     convert hidden_demo.png -equalize hidden_demo_eq.png
     ```
 
-    ![hidden_demo_eq_cropped](../assets/img/aftermark/hidden_demo_eq_cropped.png)
+    <p align="center">
+  <img src="https://github.com/kay-a11y/aftermark/blob/main/assets/img/aftermark/hidden_demo_eq_cropped.png" alt="hidden_demo_eq_cropped" height="500"/>
+</p>
 
     Since we only embed data in R channel, if we separately equalize every channel, ofc we would only see the noise in R channel:
 
@@ -433,7 +453,9 @@ Now we can make the area where the watermark lives **visibly marked** (e.g., fil
     montage r_eq.png g_eq.png b_eq.png -tile 3x1 -geometry +2+2 -background "#1e1e1e" rgb_eq_cmp.png
     ```
 
-    ![rgb_eq_cmp_cropped](../assets/img/aftermark/rgb_eq_cmp_cropped.png)
+    <p align="center">
+  <img src="https://github.com/kay-a11y/aftermark/blob/main/assets/img/aftermark/rgb_eq_cmp_cropped.png" alt="rgb_eq_cmp_cropped" height="500"/>
+</p>
 
 #### The difference between these two "equalize" ways
 
@@ -666,7 +688,9 @@ Here are some ways to visualize:
 
 Let's try [bit_planes.py](https://github.com/kay-a11y/aftermark/blob/main/lsb/bit_planes.py){:target="_blank"}:
 
-![bitplanes_grid](../assets/img/aftermark/bitplanes_grid.png)
+<p align="center">
+  <img src="https://github.com/kay-a11y/aftermark/blob/main/assets/img/aftermark/bitplanes_grid.png" alt="bitplanes_grid" height="500"/>
+</p>
 
 The last two bit planes of all three channels show an obvious snow-like pattern.
 
@@ -1023,7 +1047,9 @@ print(qtables)  # Returns dictionary of quant tables
 
 I [extracted the quantization matrix](https://github.com/kay-a11y/aftermark/blob/main/jpg/show_qtable.py){:target="_blank"} from my `cat.jpg`,
 
-![cat](../assets/img/aftermark/cat.jpg)
+<p align="center">
+  <img src="https://github.com/kay-a11y/aftermark/blob/main/assets/img/aftermark/cat.jpg" alt="cat"/>
+</p>
 
 and here's what it looks like:
 
@@ -1056,7 +1082,9 @@ But that's rare and not supported by all decoders.
 
 [Visualize the quantization matrices](https://github.com/kay-a11y/aftermark/blob/main/jpg/pretty_qtable.py){:target="_blank"}:
 
-![cat matrices](../assets/img/aftermark/qtables.png)
+<p align="center">
+  <img src="https://github.com/kay-a11y/aftermark/blob/main/assets/img/aftermark/qtables.png" alt="cat matrices" height="500"/>
+</p>
 
 **Luminance Table (0)**:
 
@@ -1131,7 +1159,9 @@ Keeping only one channel at a time, here's how `cat.jpg` appears in each:
   <span>Cr</span>
 </div>
 
-![cat_ycbcr](../assets/img/aftermark/cat_ycbcr.png)
+<p align="center">
+  <img src="https://github.com/kay-a11y/aftermark/blob/main/assets/img/aftermark/cat_ycbcr.png" alt="cat_ycbcr" height="500"/>
+</p>
 
 Only blur one channel, and merge with others:
 
@@ -1141,7 +1171,9 @@ Only blur one channel, and merge with others:
   <span>Blur Cr</span>
 </div>
 
-![cat_ycbcr](../assets/img/aftermark/cat_blur_ycbcr.png)
+<p align="center">
+  <img src="https://github.com/kay-a11y/aftermark/blob/main/assets/img/aftermark/cat_blur_ycbcr.png" alt="cat_ycbcr" height="500"/>
+</p>
 
 ## cat.jpg vs cat.png
 
@@ -1232,7 +1264,9 @@ We'll **manually apply DCT to the Y channel**, quantize it using **a single matr
 
 Here we generate a **grid of 64 heatmaps**, each representing a single **8×8 DCT frequency block**.
 
-![freq_heatmaps](../assets/img/aftermark/freq_heatmaps.png)
+<p align="center">
+  <img src="https://github.com/kay-a11y/aftermark/blob/main/assets/img/aftermark/freq_heatmaps.png" alt="freq_heatmaps" height="500"/>
+</p>
 
 * Hot colors: strong frequencies (edges, details).
 * Blue/red in corners: **high frequency activity**.
@@ -1313,7 +1347,9 @@ Let's recap and draw more ACSIIs:
 
 We can also [try different quantization matrices](https://github.com/kay-a11y/aftermark/blob/main/jpg/freq_heatmap_diff.py){:target="_blank"}, to see how JPEG quantization matrix affects the frequency details of image blocks:
 
-![freq_heatmaps_diff](../assets/img/aftermark/freq_heatmaps_diff.png)
+<p align="center">
+  <img src="https://github.com/kay-a11y/aftermark/blob/main/assets/img/aftermark/freq_heatmaps_diff.png" alt="freq_heatmaps_diff" height="500"/>
+</p>
 
 * **Top Row: Base Q (×16)** - moderate compression, keeping a healthy balance of detail and size.
 * **Middle Row: Strong Q (×50)** - high compression, wiping out most of the fine detail (notice more red/blue blobs means fewer variations).
@@ -1398,7 +1434,9 @@ For *DCT-based steganography*, if we:
 convert cat_dct_y.jpg -equalize cat_dct_y_eq.jpg
 ```
 
-![cat_dct_y_eq](../assets/img/aftermark/cat_dct_y_eq.jpg)
+<p align="center">
+  <img src="https://github.com/kay-a11y/aftermark/blob/main/assets/img/aftermark/cat_dct_y_eq.jpg" alt="cat_dct_y_eq"/>
+</p>
 
 you probably won't see any snow patterns like what [we've did before in LSB embedding](#visualize-lsb-embedding) (LSB-in-pixels, which cause snow-like noise). **Equalize is pixel-domain contrast stretch**. It works by stretching histograms of pixel intensity values and highlighting visual differences in **RGB pixels**. But DCT stego happens in **compressed DCT coefficients** *before* the final pixel values even exist. Hidden changes are **subtle**, often invisible, unless done *aggressively*, like **embedding too much** (1+ bits per AC coefficient *per block*), or using **high-frequency spots** carelessly (e.g. `[7][7]`). Or the quantization matrix is **too light** (less compression).
 
@@ -1941,7 +1979,9 @@ This *moves every pixel* by a tiny amount: `+0.37 px` in x, `+0.19 px` in y (i.e
   <span>after (noise)</span>
 </div>
 
-![demo2_eq_cmp](../assets/img/aftermark/demo2_eq_cmp.jpg)
+<p align="center">
+  <img src="https://github.com/kay-a11y/aftermark/blob/main/assets/img/aftermark/demo2_eq_cmp.jpg" alt="demo2_eq_cmp"/>
+</p>
 
 You can randomize `jit_x`/`jit_y` per image for even more chaos. This trick works on *any* watermark that depends on precise pixel grid alignment - including some QR, snow, or even invisible text patterns.
 
@@ -2142,3 +2182,4 @@ done
 ---
 
 That's all for now, peace **ooooo**ut!
+
